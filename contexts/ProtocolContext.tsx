@@ -8,12 +8,14 @@ const ProtocolContext = createContext<{
         isConnected: boolean,
         energyRemaining: string | number | null,
         protocolLoading: boolean,
+        open: ()=> void;
+        close: ()=>void;
         makePayment: (amount: number)=> void
     } | null>(null)
 
 
 export function ProtocolProvider({children} :any){
-    let { tarrif, isMeterOn, address, isConnected, energyRemaining, protocolLoading, makePayment } = useProtocol()
+    let { tarrif, open, close, isMeterOn, address, isConnected, energyRemaining, protocolLoading, makePayment } = useProtocol()
     return(
         <ProtocolContext.Provider value={{
             tarrif, 
@@ -22,6 +24,8 @@ export function ProtocolProvider({children} :any){
             isConnected,
             energyRemaining, 
             protocolLoading,
+            open,
+            close,
             makePayment
         }}>
             {children}

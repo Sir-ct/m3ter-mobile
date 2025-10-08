@@ -1,6 +1,3 @@
-import "react-native-get-random-values"
-import "@ethersproject/shims";
-import "@walletconnect/react-native-compat";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { ProtocolProvider } from "@/contexts/ProtocolContext";
 import { Slot } from "expo-router";

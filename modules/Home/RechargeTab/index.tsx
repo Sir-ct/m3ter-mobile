@@ -8,7 +8,6 @@ import { useAppKit } from "@reown/appkit-ethers5-react-native";
 
 export function RechargeTab(){
     const protocolProvider = useProtocolProvider()
-    let { open } = useAppKit()
     let [stableCoinAmount, setStableCoinAmount] = useState(0)
     let [energyEquivalent, setEnergyEquivalent] = useState(0)
 
@@ -82,9 +81,7 @@ export function RechargeTab(){
                 </View>
 
                 <TouchableOpacity 
-                    onPress={()=>{
-                        console.log("supposed to open")
-                    }} 
+                    onPress={protocolProvider?.open} 
                     style={[styles.connectBtn]}
                 >
                     <Text style={[styles.rechargeBtnText]}>
